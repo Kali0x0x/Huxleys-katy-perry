@@ -45,15 +45,20 @@ function ensurePlayer(): HTMLAudioElement {
 }
 
 export function unlockAudio(): void {
+  if (unlocked) return;
+  primePlayer("num-1.mp3");
+}
+
+export function primePlayer(file = "num-1.mp3"): void {
   const audio = ensurePlayer();
-  if (unlocked || (!audio.paused && !audio.muted) || voiceInFlight) {
+  if (voiceInFlight || (!audio.paused && !audio.muted)) {
     unlocked = true;
     return;
   }
   unlocked = true;
   const generation = ++unlockGeneration;
   audio.muted = true;
-  audio.src = audioUrl("num-1.mp3");
+  audio.src = audioUrl(file);
   audio.play().then(() => {
     if (generation !== unlockGeneration) return;
     audio.pause();

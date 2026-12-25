@@ -3,6 +3,7 @@ import { assetUrl } from "./lib/assets";
 import { bounce, getAudioContext } from "./lib/fx";
 import { levelInfo, loadProgress, onProgress } from "./lib/progress";
 import { isMuted, playVoice, setMuted, unlockAudio } from "./lib/voice";
+import { isCallOpen, mountSecretCallTrigger } from "./call";
 import { mountPlay } from "./play";
 import { mountStage, stopStageShow } from "./stage";
 import { mountWatch, stopActiveVideo } from "./watch";
@@ -104,6 +105,7 @@ function unlockMobileAudio(): void {
 }
 
 function showTab(next: Tab, speak = true): void {
+  if (isCallOpen()) return;
   if (next !== "watch") stopActiveVideo();
   if (next !== "stage") stopStageShow();
   tab = next;
@@ -138,6 +140,7 @@ function startApp(): void {
 }
 
 document.addEventListener("pointerdown", () => {
+  if (isCallOpen()) return;
   unlockMobileAudio();
 }, { once: false });
 
@@ -157,6 +160,7 @@ document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((button) => {
 });
 
 mountWatch(document.querySelector("#feed")!, pills);
+mountSecretCallTrigger();
 syncMute();
 refreshStars();
 loadProgress();

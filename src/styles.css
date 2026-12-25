@@ -668,6 +668,133 @@ img { display: block; max-width: 100%; }
   to { transform: translateY(70vh) rotate(180deg); opacity: 0.2; }
 }
 
+.fixed { position: fixed; }
+.top-0 { top: 0; }
+.left-1\/2 { left: 50%; }
+.-translate-x-1\/2 { transform: translateX(-50%); }
+
+.secret-call-zone {
+  width: 56px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  opacity: 1;
+  z-index: 50;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.secret-call-zone:focus,
+.secret-call-zone:focus-visible,
+.secret-call-zone:active {
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.call-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: #050308;
+}
+.call-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(36px + env(safe-area-inset-top, 0px)) 24px calc(28px + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(circle at 50% 18%, rgba(255, 79, 154, 0.28), transparent 42%),
+    linear-gradient(180deg, #1b1024, #050308 62%);
+  text-align: center;
+}
+.call-kicker {
+  margin: 8px 0 18px;
+  color: #d7c6d2;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.call-portrait {
+  width: min(58vw, 220px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.12), 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+.call-portrait.is-speaking {
+  animation: call-speak 0.9s ease-in-out infinite;
+}
+.call-name {
+  margin-top: 18px;
+  font-size: 34px;
+  font-weight: 800;
+}
+.call-sub, .call-timer {
+  margin-top: 6px;
+  color: #cbb8c6;
+  font-size: 18px;
+  font-weight: 700;
+}
+.call-timer { font-variant-numeric: tabular-nums; letter-spacing: 0.08em; }
+.call-actions {
+  margin-top: auto;
+  width: min(100%, 360px);
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  padding-bottom: 18px;
+}
+.call-btn {
+  width: 92px;
+  height: 92px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.call-answer { background: #34c759; }
+.call-decline, .call-end { background: #ff3b30; }
+.call-end {
+  margin-top: auto;
+  width: 108px;
+  height: 108px;
+}
+.call-chat {
+  width: min(100%, 420px);
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.call-chat-btn {
+  min-height: 74px;
+  border: 0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+}
+.call-chat-btn span { font-size: 26px; }
+.call-chat-btn small { font-size: 11px; font-weight: 800; }
+body.is-calling .secret-call-zone { pointer-events: none; }
+
+@keyframes call-speak {
+  50% { transform: scale(1.045); box-shadow: 0 0 0 10px rgba(52, 199, 89, 0.28), 0 18px 40px rgba(0, 0, 0, 0.4); }
+}
+
 @media (min-width: 800px) {
   .play-hub { max-width: 860px; margin: 0 auto; }
   .play-card { min-height: 180px; }
