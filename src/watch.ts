@@ -14,6 +14,8 @@ export type Video = {
 };
 
 const ALL = videos as Video[];
+const EMBED_ORIGIN = "https://www.youtube-nocookie.com";
+const preloadedThumbs = new Set<string>();
 
 type Filter = "all" | "songs" | "music_videos" | "funny";
 
@@ -26,10 +28,37 @@ function shuffle<T>(items: T[]): T[] {
   return copy;
 }
 
+function thumbUrl(video: Video): string {
+  return video.thumbnail;
+}
+
+function embedSrc(id: string, autoplay: boolean): string {
+  const params = new URLSearchParams({
+    autoplay: autoplay ? "1" : "0",
+    playsinline: "1",
+    rel: "0",
+    modestbranding: "1"
+  });
+  return `${EMBED_ORIGIN}/embed/${id}?${params.toString()}`;
+}
+
+function preloadThumb(url: string): void {
+  if (!url || preloadedThumbs.has(url)) return;
+  preloadedThumbs.add(url);
+  const image = new Image();
+  image.decoding = "async";
+  image.src = url;
+}
+
 let stopActive: (() => void) | null = null;
+let resumeActive: (() => void) | null = null;
 
 export function stopActiveVideo(): void {
   stopActive?.();
+}
+
+export function resumeWatch(): void {
+  resumeActive?.();
 }
 
 export function mountWatch(feed: HTMLElement, pills: HTMLElement): void {
@@ -39,6 +68,7 @@ export function mountWatch(feed: HTMLElement, pills: HTMLElement): void {
   let lastId = "";
   let activeCard: HTMLElement | null = null;
   let center = 0;
+  let watchVisible = true;
   const lineup: Video[] = [];
 
   function source(): Video[] {
@@ -63,30 +93,81 @@ export function mountWatch(feed: HTMLElement, pills: HTMLElement): void {
     while (lineup.length < count) lineup.push(nextVideo());
   }
 
+  function setLoading(card: HTMLElement, on: boolean): void {
+    const loading = card.querySelector<HTMLElement>("[data-loading]");
+    if (loading) loading.hidden = !on;
+    card.classList.toggle("is-loading", on);
+  }
+
   function unmount(card: HTMLElement): void {
     const frame = card.querySelector("iframe");
     if (frame) frame.remove();
-    card.classList.remove("is-playing");
+    card.classList.remove("is-playing", "is-warming", "is-loading", "is-ready");
+    setLoading(card, false);
     const play = card.querySelector<HTMLButtonElement>("[data-play]");
     if (play) play.hidden = false;
     if (activeCard === card) activeCard = null;
   }
 
-  function playCard(card: HTMLElement): void {
-    if (activeCard && activeCard !== card) unmount(activeCard);
-    const id = card.dataset.id!;
-    let frame = card.querySelector("iframe");
-    if (!frame) {
-      frame = document.createElement("iframe");
-      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
-      frame.allow = "autoplay; encrypted-media; picture-in-picture";
-      frame.allowFullscreen = true;
-      frame.title = card.dataset.title || "Video";
-      card.querySelector(".video-stage")!.appendChild(frame);
+  function createFrame(card: HTMLElement, autoplay: boolean): HTMLIFrameElement {
+    const frame = document.createElement("iframe");
+    frame.src = embedSrc(card.dataset.id!, autoplay);
+    frame.allow = "autoplay; encrypted-media; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.title = card.dataset.title || "Video";
+    frame.setAttribute("playsinline", "true");
+    if (!autoplay) {
+      frame.classList.add("is-warming");
+      frame.tabIndex = -1;
+      frame.setAttribute("aria-hidden", "true");
     }
+    card.querySelector(".video-stage")!.appendChild(frame);
+    return frame;
+  }
+
+  function warmCenter(): void {
+    if (!watchVisible || activeCard) return;
+    const card = feed.children[center] as HTMLElement | undefined;
+    if (!card || card.classList.contains("video-slot") || !card.classList.contains("is-live")) return;
+    if (card.querySelector("iframe")) return;
+    createFrame(card, false);
+    card.classList.add("is-warming");
+  }
+
+  function playCard(card: HTMLElement): void {
+    const playingSrc = embedSrc(card.dataset.id!, true);
+    const existing = card.querySelector("iframe");
+    if (card.classList.contains("is-playing") && existing?.getAttribute("src") === playingSrc) return;
+
+    if (activeCard && activeCard !== card) unmount(activeCard);
+    feed.querySelectorAll<HTMLElement>(".video-card.is-warming").forEach((other) => {
+      if (other !== card) unmount(other);
+    });
+
+    setLoading(card, true);
     card.classList.add("is-playing");
+    card.classList.remove("is-warming", "is-ready");
     const play = card.querySelector<HTMLButtonElement>("[data-play]");
     if (play) play.hidden = true;
+
+    let frame = existing;
+    if (!frame) {
+      frame = createFrame(card, true);
+    } else if (frame.getAttribute("src") !== playingSrc) {
+      frame.src = playingSrc;
+    }
+    frame.classList.remove("is-warming");
+    frame.removeAttribute("tabindex");
+    frame.removeAttribute("aria-hidden");
+
+    const reveal = () => {
+      if (activeCard !== card) return;
+      setLoading(card, false);
+      card.classList.add("is-ready");
+    };
+    frame.addEventListener("load", reveal, { once: true });
+    window.setTimeout(reveal, 4200);
+
     activeCard = card;
   }
 
@@ -102,12 +183,13 @@ export function mountWatch(feed: HTMLElement, pills: HTMLElement): void {
 
   function cardHtml(video: Video, index: number): string {
     const starred = loadProgress().favorites.includes(video.id);
-    const thumb = video.thumbnail.replace("hqdefault.jpg", "maxresdefault.jpg");
+    const thumb = thumbUrl(video);
     return `
       <article class="video-card is-live" data-index="${index}" data-id="${video.id}" data-title="${video.title.replaceAll('"', "")}">
         <div class="video-stage">
-          <img class="thumb" data-src="${thumb}" alt="" data-fallback="${video.thumbnail}" loading="lazy" decoding="async" />
+          <img class="thumb" data-src="${thumb}" alt="" data-fallback="${video.thumbnail}" decoding="async" />
           <button type="button" class="play-orb" data-play aria-label="Play">▶</button>
+          <div class="video-loading" data-loading hidden aria-hidden="true"><span></span></div>
         </div>
         <span class="video-title">${shortTitle(video.title)}</span>
         <div class="video-actions">
@@ -122,16 +204,28 @@ export function mountWatch(feed: HTMLElement, pills: HTMLElement): void {
     return `<article class="video-card video-slot" data-index="${index}" aria-hidden="true"></article>`;
   }
 
-  function loadThumb(card: HTMLElement): void {
+  function loadThumb(card: HTMLElement, isCenter: boolean): void {
     const image = card.querySelector<HTMLImageElement>(".thumb");
-    if (image?.dataset.src && !image.getAttribute("src")) image.src = image.dataset.src;
+    if (!image) return;
+    image.loading = "eager";
+    if (isCenter) image.fetchPriority = "high";
+    else image.fetchPriority = "low";
+    if (image.dataset.src && !image.getAttribute("src")) image.src = image.dataset.src;
+  }
+
+  function preloadNearby(): void {
+    for (const offset of [-1, 0, 1, 2]) {
+      const video = lineup[center + offset];
+      if (!video) continue;
+      preloadThumb(thumbUrl(video));
+    }
   }
 
   function paint(index: number, live: boolean): void {
     const current = feed.children[index] as HTMLElement | undefined;
     if (live) {
       if (current?.classList.contains("is-live") && current.dataset.index === String(index)) {
-        loadThumb(current);
+        loadThumb(current, index === center);
         return;
       }
       const wrap = document.createElement("div");
@@ -139,11 +233,11 @@ export function mountWatch(feed: HTMLElement, pills: HTMLElement): void {
       const card = wrap.firstElementChild as HTMLElement;
       if (current) current.replaceWith(card);
       else feed.appendChild(card);
-      loadThumb(card);
+      loadThumb(card, index === center);
       return;
     }
     if (current?.classList.contains("video-slot")) return;
-    if (current?.classList.contains("is-playing")) unmount(current);
+    if (current?.classList.contains("is-playing") || current?.classList.contains("is-warming")) unmount(current);
     const wrap = document.createElement("div");
     wrap.innerHTML = slotHtml(index).trim();
     const slot = wrap.firstElementChild as HTMLElement;
@@ -162,6 +256,8 @@ export function mountWatch(feed: HTMLElement, pills: HTMLElement): void {
     for (let index = 0; index < feed.children.length; index++) {
       paint(index, Math.abs(index - center) <= 1);
     }
+    preloadNearby();
+    warmCenter();
   }
 
   function rebuild(): void {
@@ -229,8 +325,14 @@ export function mountWatch(feed: HTMLElement, pills: HTMLElement): void {
   });
 
   stopActive = () => {
+    watchVisible = false;
     feed.querySelectorAll<HTMLElement>(".video-card").forEach((card) => unmount(card));
     activeCard = null;
+  };
+
+  resumeActive = () => {
+    watchVisible = true;
+    syncWindow();
   };
 
   rebuild();

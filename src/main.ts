@@ -6,7 +6,7 @@ import { isMuted, playVoice, setMuted, unlockAudio } from "./lib/voice";
 import { isCallOpen, mountSecretCallTrigger } from "./call";
 import { mountPlay } from "./play";
 import { mountStage, stopStageShow } from "./stage";
-import { mountWatch, stopActiveVideo } from "./watch";
+import { mountWatch, resumeWatch, stopActiveVideo } from "./watch";
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.getRegistrations().then((regs) => {
@@ -107,6 +107,7 @@ function unlockMobileAudio(): void {
 function showTab(next: Tab, speak = true): void {
   if (isCallOpen()) return;
   if (next !== "watch") stopActiveVideo();
+  else resumeWatch();
   if (next !== "stage") stopStageShow();
   tab = next;
   document.querySelectorAll<HTMLElement>(".view").forEach((view) => {
