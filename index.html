@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      (function () {
+        var path = location.pathname;
+        var last = path.split("/").pop() || "";
+        if (!path.endsWith("/") && last.indexOf(".") === -1) {
+          location.replace(path + "/" + location.search + location.hash);
+          return;
+        }
+        if (last.indexOf(".") !== -1) path = path.slice(0, path.lastIndexOf("/") + 1);
+        var base = document.createElement("base");
+        base.href = path;
+        document.head.appendChild(base);
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Huxley's Katy Perry World</title>
+    <meta name="description" content="A bright Katy Perry world made for Huxley." />
+    <meta name="theme-color" content="#14081f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Huxley's World" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

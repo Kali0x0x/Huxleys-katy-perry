@@ -1,0 +1,21 @@
+{
+  "name": "sparkle-pop-world",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Huxley's Katy Perry World — a kid-friendly songs, videos, and Play & Learn app.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && cp public/sw.js dist/sw.js",
+    "preview": "vite preview --host 127.0.0.1 --port 4175",
+    "start": "vite preview --host 127.0.0.1 --port 4175",
+    "verify": "node scripts/verify-catalog.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
