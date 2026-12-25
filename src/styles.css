@@ -151,8 +151,23 @@ img { display: block; max-width: 100%; }
   height: auto;
   transform: translateY(-50%);
   object-fit: contain;
+  z-index: 1;
+  transition: opacity 0.22s ease;
 }
 .video-stage iframe { z-index: 3; }
+.video-stage iframe.is-warming {
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.video-card.is-playing.is-ready .thumb {
+  opacity: 0;
+  pointer-events: none;
+}
+.video-card.is-loading .video-stage iframe {
+  opacity: 0;
+  pointer-events: none;
+}
 .play-orb {
   position: absolute;
   z-index: 2;
@@ -167,6 +182,32 @@ img { display: block; max-width: 100%; }
   color: #ff3f96;
   font-size: 36px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  transition: transform 0.16s ease, opacity 0.16s ease;
+}
+.video-card.is-loading .play-orb {
+  opacity: 0;
+  pointer-events: none;
+}
+.video-loading {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 46%;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.video-loading[hidden] { display: none !important; }
+.video-loading span {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ff4f9a;
+  animation: spin 0.7s linear infinite;
 }
 .video-actions {
   position: absolute;
@@ -644,6 +685,9 @@ img { display: block; max-width: 100%; }
 
 @keyframes pulse {
   50% { transform: scale(1.04); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 @keyframes sweep {
   from { transform: translateX(-12%) rotate(-8deg); }
