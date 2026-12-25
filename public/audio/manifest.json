@@ -1,0 +1,278 @@
+{
+  "welcome": {
+    "file": "welcome.mp3",
+    "text": "Hi Huxley! Merry Christmas superstar! Tap a picture to watch or play!"
+  },
+  "tab-watch": {
+    "file": "tab-watch.mp3",
+    "text": "Watch Katy Perry videos!"
+  },
+  "tab-play": {
+    "file": "tab-play.mp3",
+    "text": "Let's play Katy Perry games!"
+  },
+  "tab-stage": {
+    "file": "tab-stage.mp3",
+    "text": "Welcome to your Christmas concert stage, Huxley!"
+  },
+  "tab-stars": {
+    "file": "tab-stars.mp3",
+    "text": "Look at all your superstar badges, Huxley!"
+  },
+  "intro-coloring": {
+    "file": "intro-coloring.mp3",
+    "text": "Welcome to Katy's Colouring Book, Huxley! Pick a bright color and tap to paint!"
+  },
+  "intro-roar": {
+    "file": "intro-roar.mp3",
+    "text": "Roar Jungle Count! Tap the jungle friends to count them out loud, Huxley!"
+  },
+  "intro-candy": {
+    "file": "intro-candy.mp3",
+    "text": "Candyfornia A B C! Tap the yummy letter that matches!"
+  },
+  "intro-firework": {
+    "file": "intro-firework.mp3",
+    "text": "Firework Sky! Trace the glowing shape to launch big Christmas fireworks!"
+  },
+  "intro-shark": {
+    "file": "intro-shark.mp3",
+    "text": "Left Shark Beat Drop! Tap the glowing drums to make a pop beat!"
+  },
+  "intro-story": {
+    "file": "intro-story.mp3",
+    "text": "Cozy Little Christmas Story! Tap the page to hear what happens next!"
+  },
+  "num-1": {
+    "file": "num-1.mp3",
+    "text": "One!"
+  },
+  "num-2": {
+    "file": "num-2.mp3",
+    "text": "Two!"
+  },
+  "num-3": {
+    "file": "num-3.mp3",
+    "text": "Three!"
+  },
+  "num-4": {
+    "file": "num-4.mp3",
+    "text": "Four!"
+  },
+  "num-5": {
+    "file": "num-5.mp3",
+    "text": "Five!"
+  },
+  "num-6": {
+    "file": "num-6.mp3",
+    "text": "Six!"
+  },
+  "num-7": {
+    "file": "num-7.mp3",
+    "text": "Seven!"
+  },
+  "num-8": {
+    "file": "num-8.mp3",
+    "text": "Eight!"
+  },
+  "num-9": {
+    "file": "num-9.mp3",
+    "text": "Nine!"
+  },
+  "num-10": {
+    "file": "num-10.mp3",
+    "text": "Ten!"
+  },
+  "let-a": {
+    "file": "let-a.mp3",
+    "text": "A! A is for Apple!"
+  },
+  "let-b": {
+    "file": "let-b.mp3",
+    "text": "B! B is for Bow!"
+  },
+  "let-c": {
+    "file": "let-c.mp3",
+    "text": "C! C is for Candy!"
+  },
+  "let-d": {
+    "file": "let-d.mp3",
+    "text": "D! D is for Dance!"
+  },
+  "let-e": {
+    "file": "let-e.mp3",
+    "text": "E! E is for Elf!"
+  },
+  "let-f": {
+    "file": "let-f.mp3",
+    "text": "F! F is for Firework!"
+  },
+  "let-g": {
+    "file": "let-g.mp3",
+    "text": "G! G is for Guitar!"
+  },
+  "let-h": {
+    "file": "let-h.mp3",
+    "text": "H! H is for Huxley!"
+  },
+  "let-i": {
+    "file": "let-i.mp3",
+    "text": "I! I is for Ice cream!"
+  },
+  "let-j": {
+    "file": "let-j.mp3",
+    "text": "J! J is for Jingle bells!"
+  },
+  "let-k": {
+    "file": "let-k.mp3",
+    "text": "K! K is for Katy!"
+  },
+  "let-l": {
+    "file": "let-l.mp3",
+    "text": "L! L is for Lollipop!"
+  },
+  "let-m": {
+    "file": "let-m.mp3",
+    "text": "M! M is for Music!"
+  },
+  "let-n": {
+    "file": "let-n.mp3",
+    "text": "N! N is for Notes!"
+  },
+  "let-o": {
+    "file": "let-o.mp3",
+    "text": "O! O is for Ornament!"
+  },
+  "let-p": {
+    "file": "let-p.mp3",
+    "text": "P! P is for Pop star!"
+  },
+  "let-q": {
+    "file": "let-q.mp3",
+    "text": "Q! Q is for Quilt!"
+  },
+  "let-r": {
+    "file": "let-r.mp3",
+    "text": "R! R is for Roar!"
+  },
+  "let-s": {
+    "file": "let-s.mp3",
+    "text": "S! S is for Star!"
+  },
+  "let-t": {
+    "file": "let-t.mp3",
+    "text": "T! T is for Tiger!"
+  },
+  "let-u": {
+    "file": "let-u.mp3",
+    "text": "U! U is for Unicorn!"
+  },
+  "let-v": {
+    "file": "let-v.mp3",
+    "text": "V! V is for Violin!"
+  },
+  "let-w": {
+    "file": "let-w.mp3",
+    "text": "W! W is for Wonderful!"
+  },
+  "let-x": {
+    "file": "let-x.mp3",
+    "text": "X! X is for Xylophone!"
+  },
+  "let-y": {
+    "file": "let-y.mp3",
+    "text": "Y! Y is for Yay!"
+  },
+  "let-z": {
+    "file": "let-z.mp3",
+    "text": "Z! Z is for Zoom!"
+  },
+  "yay-1": {
+    "file": "yay-1.mp3",
+    "text": "Woohoo Huxley! You're a total superstar!"
+  },
+  "yay-2": {
+    "file": "yay-2.mp3",
+    "text": "Amazing job Huxley! Let's hear you roar!"
+  },
+  "yay-3": {
+    "file": "yay-3.mp3",
+    "text": "Shine bright like a firework, Huxley!"
+  },
+  "yay-4": {
+    "file": "yay-4.mp3",
+    "text": "Yay Huxley! That was awesome!"
+  },
+  "yay-5": {
+    "file": "yay-5.mp3",
+    "text": "High five, Huxley! You nailed it!"
+  },
+  "yay-6": {
+    "file": "yay-6.mp3",
+    "text": "Merry Christmas Huxley! You're the best!"
+  },
+  "yay-7": {
+    "file": "yay-7.mp3",
+    "text": "Super duper job, Huxley! Look at those sparkles!"
+  },
+  "yay-8": {
+    "file": "yay-8.mp3",
+    "text": "You're a real pop star, Huxley!"
+  },
+  "story-1": {
+    "file": "story-1.mp3",
+    "text": "On Christmas morning, Huxley woke up to twinkly lights and jingle bells. Outside in the snowy garden, a sparkly pink envelope was waiting just for him!"
+  },
+  "story-2": {
+    "file": "story-2.mp3",
+    "text": "Huxley opened the envelope and found a golden star ticket. It said, Come sing with me at the Cozy Little Christmas Show, love, Katy!"
+  },
+  "story-3": {
+    "file": "story-3.mp3",
+    "text": "Roar the tiger cub and Left Shark came dancing through the snow. Together they rode a candy-cane sleigh all the way to Katy's sparkling Christmas stage!"
+  },
+  "story-4": {
+    "file": "story-4.mp3",
+    "text": "Katy waved from the stage in her big red bow and said, Merry Christmas, Huxley! Then everyone sang and danced while heart-shaped fireworks lit up the sky!"
+  },
+  "story-5": {
+    "file": "story-5.mp3",
+    "text": "After the show, Katy gave Huxley a big superstar hug. Huxley smiled and said, This is the coziest Christmas ever, and the stars twinkled all the way home!"
+  },
+  "call-greet": {
+    "file": "call-greet.mp3",
+    "text": "Hey Huxley!! Merry Christmas superstar! It's Katy! I'm calling all the way from my Christmas concert to wish you the biggest, sparkliest Christmas ever! Are you having fun today?"
+  },
+  "call-reply-happy": {
+    "file": "call-reply-happy.mp3",
+    "text": "Yay! I am so happy to hear that, Huxley! You've got the best Christmas energy ever! Do you want to sing or roar with me?"
+  },
+  "call-reply-presents": {
+    "file": "call-reply-presents.mp3",
+    "text": "Ooh, Christmas presents! How exciting, Huxley! I bet Santa brought you something super awesome because you've been such a superstar this year!"
+  },
+  "call-reply-sing": {
+    "file": "call-reply-sing.mp3",
+    "text": "Let's sing together, Huxley! Baby you're a firework! Come on let your colors burst! Woohoo! You sound amazing!"
+  },
+  "call-reply-roar": {
+    "file": "call-reply-roar.mp3",
+    "text": "Alright Huxley, on three, give me your biggest tiger roar! One, two, three... ROAR!! Haha, oh my goodness, that shook the whole North Pole!"
+  },
+  "call-reply-love": {
+    "file": "call-reply-love.mp3",
+    "text": "Aww, thank you Huxley! You are the coolest kid ever, and I'm sending you a huge Christmas high five and sparkles!"
+  },
+  "call-prompt-1": {
+    "file": "call-prompt-1.mp3",
+    "text": "Tap a button or talk to me, Huxley! Tell me if you want to roar, sing Firework, or tell me about your presents!"
+  },
+  "call-prompt-2": {
+    "file": "call-prompt-2.mp3",
+    "text": "Huxley, are you still there, superstar? Tell me, what was your favourite Christmas present, or should we sing one more song together?"
+  },
+  "call-goodbye": {
+    "file": "call-goodbye.mp3",
+    "text": "Alright Huxley, I have to jump back on my Christmas stage now, but keep shining bright like a firework! Merry Christmas, superstar! Bye bye!"
+  }
+}
